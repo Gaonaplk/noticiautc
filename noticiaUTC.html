@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Última Hora: Accidente vial en Ixtapaluca Centro deja dos arrestados</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Roboto', sans-serif;
+      background-color: #f0f2f5;
+      color: #333;
+      line-height: 1.6;
+    }
+    
+    /* Header estilo periódico */
+    .newspaper-header {
+      background-color: #b30000;
+      color: white;
+      padding: 15px 0;
+      border-bottom: 4px solid #8a0000;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    }
+    
+    .header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 20px;
+    }
+    
+    .logo-section {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    
+    .logo {
+      font-family: 'Merriweather', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -1px;
+    }
+    
+    .tagline {
+      font-size: 0.9rem;
+      opacity: 0.9;
+      max-width: 200px;
+    }
+    
+    .date-section {
+      text-align: right;
+      font-size: 0.9rem;
+    }
+    
+    .current-date {
+      font-weight: bold;
+      margin-bottom: 5px;
+      font-size: 1.1rem;
+    }
+    
+    .breaking-news-banner {
+      background-color: #d90000;
+      color: white;
+      padding: 8px 0;
+      text-align: center;
+      font-weight: bold;
+      font-size: 1.1rem;
+      letter-spacing: 1px;
+    }
+    
+    /* Contenido principal */
+    .container {
+      max-width: 900px;
+      margin: 30px auto;
+      background: white;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    
+    .article-header {
+      padding: 30px 40px 20px;
+      border-bottom: 1px solid #eee;
+    }
+    
+    .article-title {
+      font-family: 'Merriweather', serif;
+      font-size: 2.5rem;
+      color: #222;
+      margin-bottom: 15px;
+      line-height: 1.2;
+    }
+    
+    .article-meta {
+      display: flex;
+      justify-content: space-between;
+      color: #666;
+      font-size: 0.9rem;
+      padding-bottom: 15px;
+      border-bottom: 1px solid #eee;
+      margin-bottom: 25px;
+    }
+    
+    .author, .date {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .article-content {
+      padding: 0 40px 30px;
+    }
+    
+    .lead-paragraph {
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: #222;
+      margin-bottom: 25px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #eee;
+      line-height: 1.7;
+    }
+    
+    .article-body p {
+      margin-bottom: 20px;
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+    
+    .highlight {
+      background-color: #fff9db;
+      padding: 20px;
+      border-left: 4px solid #ffd43b;
+      margin: 25px 0;
+      font-style: italic;
+    }
+    
+    h2 {
+      font-family: 'Merriweather', serif;
+      color: #b30000;
+      margin: 35px 0 20px;
+      font-size: 1.8rem;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #eee;
+    }
+    
+    .image-container {
+      margin: 30px 0;
+      position: relative;
+    }
+    
+    .news-image {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 4px;
+    }
+    
+    .image-caption {
+      font-size: 0.9rem;
+      color: #666;
+      padding: 8px 0;
+      font-style: italic;
+      text-align: center;
+      border-bottom: 1px solid #eee;
+    }
+    
+    /* Sección de detalles clave */
+    .key-details {
+      background-color: #f8f9fa;
+      border-left: 4px solid #b30000;
+      padding: 20px;
+      margin: 30px 0;
+    }
+    
+    .key-details h3 {
+      font-family: 'Merriweather', serif;
+      color: #b30000;
+      margin-bottom: 15px;
+      font-size: 1.3rem;
+    }
+    
+    .details-list {
+      list-style-type: none;
+    }
+    
+    .details-list li {
+      padding: 8px 0;
+      border-bottom: 1px solid #eee;
+      display: flex;
+    }
+    
+    .details-list li:last-child {
+      border-bottom: none;
+    }
+    
+    .detail-icon {
+      color: #b30000;
+      min-width: 25px;
+      padding-top: 3px;
+    }
+    
+    .detail-text {
+      flex: 1;
+    }
+    
+    /* Footer */
+    .news-footer {
+      background-color: #222;
+      color: #aaa;
+      padding: 30px 0 15px;
+      font-size: 0.9rem;
+    }
+    
+    .footer-content {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+    
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      margin-bottom: 20px;
+    }
+    
+    .footer-links a {
+      color: #ddd;
+      text-decoration: none;
+    }
+    
+    .footer-links a:hover {
+      color: white;
+      text-decoration: underline;
+    }
+    
+    .copyright {
+      text-align: center;
+      padding-top: 20px;
+      border-top: 1px solid #444;
+      margin-top: 20px;
+    }
+    
+    /* Elementos decorativos */
+    .divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, #ccc, transparent);
+      margin: 30px 0;
+    }
+    
+    .byline {
+      font-weight: 500;
+      color: #b30000;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .header-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+      }
+      
+      .date-section {
+        text-align: center;
+      }
+      
+      .article-header, .article-content {
+        padding: 20px;
+      }
+      
+      .article-title {
+        font-size: 2rem;
+      }
+      
+      .article-meta {
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Cabecera estilo periódico -->
+  <header class="newspaper-header">
+    <div class="header-container">
+      <div class="logo-section">
+        <div class="logo">Ixtapaluca Hoy</div>
+        <div class="tagline">Información veraz y oportuna para nuestra comunidad</div>
+      </div>
+      <div class="date-section">
+        <div class="current-date">Jueves, 7 de agosto de 2025</div>
+        <div>Edición Digital</div>
+      </div>
+    </div>
+  </header>
+  
+  <div class="breaking-news-banner">
+    <i class="fas fa-bolt"></i> ÚLTIMA HORA
+  </div>
+  
+  <!-- Contenido principal de la noticia -->
+  <div class="container">
+    <div class="article-header">
+      <h1 class="article-title">Accidente vial en Ixtapaluca Centro deja dos arrestados tras violento enfrentamiento</h1>
+      <div class="article-meta">
+        <div class="author">
+          <i class="fas fa-user-edit"></i>
+          <span>Por <span class="byline">Redacción de Ixtapaluca Hoy</span></span>
+        </div>
+        <div class="date">
+          <i class="far fa-clock"></i>
+          <span>Actualizado hace 45 minutos</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="article-content">
+      <p class="lead-paragraph">Un fuerte accidente vehicular en el corazón de Ixtapaluca Centro provocó caos vial esta mañana y terminó con la detención de dos personas tras un enfrentamiento físico frente a autoridades de tránsito.</p>
+      
+      <div class="image-container">
+        <img src="accidente1.jpeg" alt="Accidente vial en Ixtapaluca Centro" class="news-image">
+        <div class="image-caption">Vehículos involucrados en el accidente registrado esta mañana en Ixtapaluca Centro (Foto: Cortesía)</div>
+      </div>
+      
+      <div class="article-body">
+        <p>La mañana de este miércoles se registró un fuerte accidente vehicular en el corazón de <strong>Ixtapaluca Centro</strong>, donde al menos dos vehículos compactos colisionaron a plena luz del día, provocando el caos en la zona y la movilización inmediata de autoridades de tránsito y seguridad pública.</p>
+        
+        <div class="highlight">
+          "Fue un impacto muy fuerte. El Nissan se incorporó sin mirar y el Chevy lo impactó de lado. En segundos comenzaron los gritos y las discusiones", relató un testigo que presenció el accidente.
+        </div>
+        
+        <p>Según testigos presenciales, el incidente ocurrió aproximadamente a las 8:15 a.m., cuando un automóvil Nissan color naranja intentó incorporarse a la avenida principal sin respetar el paso del otro vehículo, un Chevy plateado, provocando un impacto lateral.</p>
+        
+        <p>En cuestión de minutos, elementos de tránsito llegaron al lugar para asegurar la zona y evitar más percances. El accidente provocó una gran congestión vial, mientras las autoridades realizaban el peritaje correspondiente.</p>
+        
+        <div class="image-container">
+          <img src="detencion2.jpeg" alt="Policía interviniendo en el accidente" class="news-image">
+          <div class="image-caption">Elementos de seguridad pública intervienen para calmar a los involucrados (Foto: Archivo)</div>
+        </div>
+        
+        <h2>Detención de dos civiles</h2>
+        
+        <p>La situación escaló cuando dos de los involucrados comenzaron a discutir de forma violenta frente a los oficiales. La confrontación verbal terminó en agresiones físicas, lo que obligó a los agentes a <strong>intervenir y arrestar a dos civiles por alterar el orden público</strong>.</p>
+        
+        <p>Ambos fueron trasladados a las instalaciones del Ministerio Público local, donde se determinará su situación legal en las próximas horas. Afortunadamente, no se reportaron personas con lesiones graves, aunque una mujer que iba como pasajera presentó una crisis nerviosa y requirió atención médica en el lugar.</p>
+        
+        <div class="key-details">
+          <h3><i class="fas fa-exclamation-circle"></i> Lo que sabemos hasta ahora:</h3>
+          <ul class="details-list">
+            <li>
+              <span class="detail-icon"><i class="fas fa-car-crash"></i></span>
+              <span class="detail-text">Accidente ocurrió a las 8:15 am en Av. Central y Calle Morelos</span>
+            </li>
+            <li>
+              <span class="detail-icon"><i class="fas fa-users"></i></span>
+              <span class="detail-text">Dos vehículos involucrados: Nissan Tsuru (naranja) y Chevy Aveo (plateado)</span>
+            </li>
+            <li>
+              <span class="detail-icon"><i class="fas fa-handcuffs"></i></span>
+              <span class="detail-text">Dos personas detenidas por agresión física y alteración del orden</span>
+            </li>
+            <li>
+              <span class="detail-icon"><i class="fas fa-user-injured"></i></span>
+              <span class="detail-text">Una mujer atendida por crisis nerviosa en el lugar</span>
+            </li>
+            <li>
+              <span class="detail-icon"><i class="fas fa-road"></i></span>
+              <span class="detail-text">Tránsito interrumpido por 2 horas durante las investigaciones</span>
+            </li>
+          </ul>
+        </div>
+        
+        <h2>Recomendaciones de las autoridades</h2>
+        
+        <p>La Dirección de Seguridad Vial hizo un llamado a los ciudadanos para mantener la calma en caso de accidentes y evitar confrontaciones que pongan en riesgo la seguridad de todos. Asimismo, reiteró la importancia de respetar los señalamientos y límites de velocidad.</p>
+        
+        <p>El Comisario de Tránsito, Carlos Mendoza, declaró: "Estos incidentes lamentables se pueden evitar con precaución al volante. En lugar de discutir, lo importante es verificar que todos estén bien y esperar a las autoridades".</p>
+        
+        <p>Hasta el momento, se espera el dictamen oficial de tránsito para deslindar responsabilidades y dar seguimiento al caso. Las autoridades confirmaron que ambos conductores serán citados a declarar una vez que se complete el peritaje vehicular.</p>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Footer de la noticia -->
+  <footer class="news-footer">
+    <div class="footer-content">
+      <div class="footer-links">
+        <a href="#"><i class="fas fa-home"></i> Inicio</a>
+        <a href="#"><i class="fas fa-newspaper"></i> Noticias</a>
+        <a href="#"><i class="fas fa-map-marker-alt"></i> Local</a>
+        <a href="#"><i class="fas fa-video"></i> Videos</a>
+        <a href="#"><i class="fas fa-info-circle"></i> Contacto</a>
+      </div>
+      <div class="copyright">
+        © 2025 Ixtapaluca Hoy - Todos los derechos reservados. Prohibida la reproducción total o parcial sin autorización expresa.
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
